@@ -52,8 +52,8 @@ const projectTimelines = {
       { es: 'Pausado', en: 'Paused' },
     ],
   },
-  expertoTematico: {
-    duration: { es: 'Proyecto en curso', en: 'Ongoing project' },
+  multiAgent: {
+    duration: { es: 'Primera etapa', en: 'First stage' },
     deployed: true,
     steps: [
       { es: 'Diseño arq.', en: 'Architecture' },
@@ -62,50 +62,76 @@ const projectTimelines = {
       { es: 'Producción', en: 'Production' },
     ],
   },
-  mayihear: {
+  coursePlatform: {
+    duration: { es: 'Segunda etapa · En curso', en: 'Second stage · Ongoing' },
     deployed: true,
     steps: [
-      { es: 'Desktop MVP', en: 'Desktop MVP' },
+      { es: 'Integración', en: 'Integration' },
+      { es: 'Entorno QA', en: 'QA environment' },
+      { es: 'Producción', en: 'Production' },
+      { es: 'Mejora continua', en: 'Continuous improvement' },
+    ],
+  },
+  meetingApp: {
+    deployed: false,
+    steps: [
+      { es: 'Prototipo', en: 'Prototype' },
       { es: 'Agente Teams', en: 'Teams Agent' },
-      { es: 'Tesis validada', en: 'Thesis validated' },
+      { es: 'Validación', en: 'Validation' },
     ],
   },
 }
 
 const techPanels = {
-  expertoTematico: {
-    label: { es: 'IA Empresarial · AWS Serverless', en: 'Enterprise AI · AWS Serverless' },
-    stack: ['Next.js', 'FastAPI', 'LangGraph', 'LangChain', 'Gemini 2.0', 'GPT-4.1', 'AWS Lambda', 'Step Functions', 'DynamoDB', 'WebSocket'],
+  multiAgent: {
+    label: { es: 'IA Generativa · Agentes', en: 'Generative AI · Agents' },
+    stack: ['Python', 'LangGraph', 'LangChain', 'Gemini', 'Vertex AI', 'FastAPI', 'AWS Lambda', 'Step Functions'],
     features: {
       es: [
-        'Multi-agente con LangGraph que genera IPES y esquemas de curso desde documentos fuente',
-        'Dos modos: revisión por pasos con bucles de calidad, o generación unificada con validación',
-        'Progreso en tiempo real vía WebSocket',
-        'Historial de versiones de IPES con flujo de aprobación',
+        'Agentes especializados de planificación y generación de contenido',
+        'Agentes de control de calidad, veracidad y alineación curricular',
+        'Genera a partir de los documentos base de cada curso',
+        'Procesos largos orquestados con Step Functions',
       ],
       en: [
-        'Multi-agent LangGraph system that generates IPES and course schemas from source documents',
-        'Two modes: step-by-step with quality revision loops, or unified one-step with validation',
-        'Real-time progress updates via WebSocket',
-        'IPES version history with approval workflow',
+        'Specialized planning and content-generation agents',
+        'Quality-control, fact-checking and curriculum-alignment agents',
+        'Generates from the source documents of each course',
+        'Long-running processes orchestrated with Step Functions',
       ],
     },
   },
-  mayihear: {
-    label: { es: 'App de Escritorio + Agente Empresarial', en: 'Desktop App + Enterprise Agent' },
-    stack: ['Electron', 'Python', 'Whisper AI', 'Azure Functions', 'Microsoft Graph', 'MS Teams API', 'SharePoint', 'LLM (RAG)'],
+  coursePlatform: {
+    label: { es: 'Plataforma Web · AWS Serverless', en: 'Web Platform · AWS Serverless' },
+    stack: ['React', 'TypeScript', 'Vite', 'Zustand', 'Tiptap', 'Python', 'AWS Lambda', 'API Gateway', 'WebSocket', 'DynamoDB', 'S3', 'Cognito', 'CDK'],
     features: {
       es: [
-        'Transcripción automática de audio de reuniones',
-        'Chat Q&A sobre el contenido de la reunión (RAG)',
-        'Generación automática de Actas de Reunión (el output más valorado)',
-        'Agente para Microsoft Teams: procesa grabaciones de SharePoint via Graph API',
+        'Revisión humana con observaciones, aprobaciones e historial de versiones',
+        'Editores de documentos y presentaciones en el navegador',
+        'Roles y permisos por curso, y avance en tiempo real',
+        'Colas de generación con reintentos, reportes y descargas en Word y Excel',
       ],
       en: [
-        'Automatic audio transcription of meetings',
-        'Chat Q&A over meeting content (RAG)',
-        'Auto-generated meeting minutes — Actas (the most loved feature)',
-        'Enterprise Teams agent: processes SharePoint recordings via Graph API',
+        'Human review with comments, approvals and version history',
+        'In-browser document and slide editors',
+        'Per-course roles and permissions, with real-time progress',
+        'Generation queues with retries, reports, and Word and Excel exports',
+      ],
+    },
+  },
+  meetingApp: {
+    label: { es: 'Prototipo MVP · Azure', en: 'MVP prototype · Azure' },
+    stack: ['Python', 'Azure Functions', 'Microsoft Graph', 'MS Teams API', 'LLM'],
+    features: {
+      es: [
+        'Transcripción y resumen automático de reuniones',
+        'Generación de actas con LLMs',
+        'Agente integrado a Microsoft Teams vía Graph API',
+      ],
+      en: [
+        'Automatic meeting transcription and summaries',
+        'LLM-drafted meeting minutes',
+        'Agent integrated into Microsoft Teams via Graph API',
       ],
     },
   },
@@ -177,7 +203,11 @@ const Portfolio = () => {
           </div>
           <div className="portfolio__item-body">
             <h3>Tradde</h3>
-            <p style={{ textAlign: 'justify' }}>{language === 'es' ? 'Plataforma web que permite gestionar promociones en ambientes de prueba y producción. Sirve a diferentes aplicaciones web y moviles.' : 'Web platform that allows managing promotions in testing and production environments. It serves different web and mobile applications'}</p>
+            <p style={{ textAlign: 'justify' }}>
+              {language === 'es'
+                ? 'El proyecto más importante que lideré técnicamente en Radar 365. Plataforma web B2B de gestión de promociones que conecta múltiples apps web y móviles en entornos de prueba y producción. Diseñé e implementé las APIs serverless (AWS Lambda + API Gateway), el modelo de datos en DynamoDB y la interfaz en React/TypeScript — asegurando que los cambios en promociones se propagaran en tiempo real a través de WebSockets a todos los canales conectados.'
+                : 'The most important project I technically led at Radar 365. A B2B promotions-management platform that connects multiple web and mobile apps across testing and production environments. I designed and built the serverless APIs (AWS Lambda + API Gateway), the DynamoDB data model and the React/TypeScript UI — ensuring promotion changes propagated in real time via WebSockets to all connected channels.'}
+            </p>
             <ProjectTimeline language={language} {...projectTimelines.tradde} />
           </div>
         </article>
@@ -205,29 +235,42 @@ const Portfolio = () => {
           </div>
         </article>
 
-        <article className="portfolio__item portfolio__item--ai" id="project-experto-tematico">
-          <TechPanel data={techPanels.expertoTematico} language={language} />
+        <article className="portfolio__item portfolio__item--ai" id="project-multi-agent">
+          <TechPanel data={techPanels.multiAgent} language={language} />
           <div className="portfolio__item-body">
-            <h3>Experto Temático</h3>
-            <p>
+            <h3>{language === 'es' ? 'Sistema multiagentes' : 'Multi-agent system'}</h3>
+            <p style={{ textAlign: 'justify' }}>
               {language === 'es'
-                ? 'Diseñé la arquitectura de un sistema de IA que genera automáticamente esquemas de curso e IPES (planes de aprendizaje semanales) a partir de sílabos, kickoffs y bibliografía. Orquestación multi-agente con LangGraph sobre FastAPI, infraestructura serverless en AWS con actualizaciones en tiempo real por WebSocket. Hoy es un producto del área de IA en la UTP.'
-                : 'Designed the architecture of an AI system that auto-generates course schemas and IPES (weekly learning plans) from syllabi, kickoffs and bibliography. Multi-agent orchestration with LangGraph on FastAPI, serverless AWS infrastructure with real-time WebSocket updates. Now a product of UTP\'s AI area.'}
+                ? 'Fue el punto de partida: un sistema multiagente modular que automatiza el diseño de cursos virtuales. Agentes especializados planifican, generan el contenido y revisan su calidad, veracidad y alineación curricular antes de que llegue a una persona. Más adelante se convirtió en el motor de la plataforma web.'
+                : 'This was the starting point: a modular multi-agent system that automates virtual course design. Specialized agents plan, generate the content and check its quality, accuracy and curriculum alignment before it reaches a person. It later became the engine behind the web platform.'}
             </p>
-            <ProjectTimeline language={language} {...projectTimelines.expertoTematico} />
+            <ProjectTimeline language={language} {...projectTimelines.multiAgent} />
           </div>
         </article>
 
-        <article className="portfolio__item portfolio__item--ai" id="project-mayihear">
-          <TechPanel data={techPanels.mayihear} language={language} />
+        <article className="portfolio__item portfolio__item--ai" id="project-course-platform">
+          <TechPanel data={techPanels.coursePlatform} language={language} />
           <div className="portfolio__item-body">
-            <h3>Mayihear</h3>
-            <p>
+            <h3>{language === 'es' ? 'Plataforma web de diseño de cursos' : 'Course design web platform'}</h3>
+            <p style={{ textAlign: 'justify' }}>
               {language === 'es'
-                ? 'Suite de productividad para reuniones en dos versiones: una app de escritorio (Electron) que graba, transcribe, responde preguntas sobre la reunión por chat y genera el Acta de Reunión automáticamente — y un agente empresarial para Microsoft Teams que procesa grabaciones desde SharePoint vía Graph API, desplegado en Azure Functions. El output más valorado: las Actas generadas por IA. En uso diario por colaboradores de la UTP y base de mi tesis validada.'
-                : 'A meeting productivity suite in two versions: a desktop app (Electron) that records, transcribes, answers chat questions about the meeting and auto-generates meeting minutes — and an enterprise agent for Microsoft Teams that processes SharePoint recordings via Graph API, deployed on Azure Functions. The most loved output: AI-generated Actas (meeting minutes). Used daily by UTP staff and the foundation of my validated thesis.'}
+                ? 'Sobre el sistema multiagentes construimos en equipo una plataforma web human-in-the-loop, donde trabajé en arquitectura, backend y frontend. Los equipos generan el contenido con IA, lo editan en el navegador, dejan observaciones y aprueban cada versión. Hoy está en producción, con un entorno de QA separado y mejoras continuas a partir del feedback de los usuarios.'
+                : 'On top of the multi-agent system, we built as a team a human-in-the-loop web platform, where I worked on architecture, backend and frontend. Teams generate content with AI, edit it in the browser, leave comments and approve each version. It is now in production, with a separate QA environment and continuous improvements based on user feedback.'}
             </p>
-            <ProjectTimeline language={language} {...projectTimelines.mayihear} />
+            <ProjectTimeline language={language} {...projectTimelines.coursePlatform} />
+          </div>
+        </article>
+
+        <article className="portfolio__item portfolio__item--ai" id="project-meeting-app">
+          <TechPanel data={techPanels.meetingApp} language={language} />
+          <div className="portfolio__item-body">
+            <h3>{language === 'es' ? 'App para escuchar reuniones' : 'Meeting listening app'}</h3>
+            <p style={{ textAlign: 'justify' }}>
+              {language === 'es'
+                ? 'Prototipo MVP que escucha reuniones, las transcribe, genera resúmenes y redacta actas automáticamente con LLMs. Incluye un agente para Microsoft Teams sobre Azure Functions, integrado vía Graph API.'
+                : 'MVP prototype that listens to meetings, transcribes them, generates summaries and drafts minutes automatically with LLMs. It includes a Microsoft Teams agent on Azure Functions, integrated via Graph API.'}
+            </p>
+            <ProjectTimeline language={language} {...projectTimelines.meetingApp} />
           </div>
         </article>
 

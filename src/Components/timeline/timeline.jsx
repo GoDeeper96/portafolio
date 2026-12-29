@@ -5,12 +5,12 @@ import { AppContextPanel } from '../../App'
 
 const milestones = [
   {
-    date: { es: 'Mayo 2023', en: 'May 2023' },
+    date: { es: 'Mayo 2023 – Mar 2025', en: 'May 2023 – Mar 2025' },
     company: 'Radar 365',
     role: { es: 'FullStack Developer', en: 'FullStack Developer' },
     blurb: {
-      es: 'Arranqué construyendo APIs serverless en AWS y soluciones B2B para más de 50 empresas proveedoras.',
-      en: 'Started out building serverless AWS APIs and B2B solutions for 50+ supplier companies.',
+      es: 'Construí APIs serverless en AWS y soluciones B2B para más de 50 empresas proveedoras. Mi proyecto más importante fue Tradde: una plataforma de gestión de promociones que sirve a múltiples apps web y móviles en ambientes de prueba y producción.',
+      en: 'Built serverless AWS APIs and B2B solutions for 50+ supplier companies. My most significant project was Tradde — a promotions-management platform that serves multiple web and mobile apps across testing and production environments.',
     },
     link: '#exp-radar365',
     projects: [
@@ -41,15 +41,16 @@ const milestones = [
   {
     date: { es: 'Sept 2025 · Actual', en: 'Sept 2025 · Present' },
     company: 'UTP',
-    role: { es: 'Desarrollador IA', en: 'AI Developer' },
+    role: { es: 'AI Engineer', en: 'AI Engineer' },
     blurb: {
-      es: 'Construyo agentes de IA (Vertex AI) para potenciar el aprendizaje, y lidero Mayihear: mi suite que transcribe reuniones y redacta Actas automáticamente — ya en uso diario en la UTP, y de paso, mi tesis.',
-      en: "Building AI agents (Vertex AI) to power learning experiences, and leading Mayihear: my suite that transcribes meetings and drafts minutes automatically — used daily at UTP, and yes, it's also my thesis.",
+      es: 'Traduzco necesidades del negocio en soluciones de IA: primero un sistema multiagentes que automatiza el diseño de cursos virtuales y luego la plataforma web que lo lleva a los equipos, además de MVPs de chatbot RAG y de asistente de reuniones.',
+      en: 'Translating business needs into AI solutions: first a multi-agent system that automates virtual course design, then the web platform that brings it to teams, plus MVPs of a RAG chatbot and a meeting assistant.',
     },
     link: '#exp-utp',
     projects: [
-      { label: 'Experto Temático', link: '#project-experto-tematico' },
-      { label: 'Mayihear', link: '#project-mayihear' },
+      { label: { es: 'Sistema multiagentes', en: 'Multi-agent system' }, link: '#project-multi-agent' },
+      { label: { es: 'Plataforma web', en: 'Web platform' }, link: '#project-course-platform' },
+      { label: { es: 'App para reuniones', en: 'Meeting app' }, link: '#project-meeting-app' },
     ],
     current: true,
   },
@@ -93,8 +94,8 @@ const Timeline = () => {
               {m.projects && (
                 <div className="timeline__projects">
                   {m.projects.map((p) => (
-                    <a className="timeline__project-chip" href={p.link} key={p.label}>
-                      {p.label}
+                    <a className="timeline__project-chip" href={p.link} key={p.link}>
+                      {typeof p.label === "string" ? p.label : p.label[language]}
                     </a>
                   ))}
                 </div>

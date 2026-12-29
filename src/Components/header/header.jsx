@@ -27,7 +27,8 @@ const Header = (props) => {
             <div className="hero__identity">
               <img className='me' src={ahorasi} alt="me" />
               <h1>Sebastian Julon</h1>
-              <h2 className="hero__role text-light">FullStack Developer</h2>
+              <h2 className="hero__role text-light">AI Engineer</h2>
+              <span className="hero__cert-tag">IELTS B2+</span>
               <div className='SpaceLinks'>
                 <a href="https://www.linkedin.com/in/sebastian-julon-chamana/" target="_blank" rel="noreferrer"><BsLinkedin size={'2.2rem'} /></a>
                 <a href="https://github.com/GoDeeper96" target="_blank" rel="noreferrer"><FaGithub size={'2.2rem'} /></a>
@@ -49,8 +50,8 @@ const Header = (props) => {
               <h3 className="hero__greeting">{language === 'es' ? 'Hola, soy Sebastian 👋' : `Hi, I'm Sebastian 👋`}</h3>
               <p className='hero__bio'>
                 {language === 'es' ? `Comprometido con la creación de tecnologías innovadoras: más de 3 años diseñando, desarrollando y desplegando APIs, aplicaciones web, integraciones y sistemas ERP B2B/B2C en la nube.
-            Todo nació de una semilla de impulso llamada creatividad, y mi motivación a aprender me ha mantenido con muchas ganas de seguir innovando, hoy enfocado en IA aplicada (LLMs, agentes y RAG) para dar valor real a la comunidad.` : `Committed to building innovative technology: over 3 years designing, developing and deploying APIs, web apps, integrations and B2B/B2C ERP systems in the cloud.
-It all started with a seed of drive called creativity, and my motivation to keep learning has kept me eager to keep innovating — today focused on applied AI (LLMs, agents and RAG) to bring real value to the community.`}
+            Todo nació de una semilla de impulso llamada creatividad, y mi motivación a aprender me ha mantenido con muchas ganas de seguir innovando, hoy como AI Engineer en plataformas human-in-the-loop, donde la IA trabaja junto a las personas para alcanzar un objetivo. Con enfoque forward-deployed, entiendo el negocio, traduzco las necesidades de cada área en tecnología y las llevo a producción con context engineering, agentes y RAG.` : `Committed to building innovative technology: over 3 years designing, developing and deploying APIs, web apps, integrations and B2B/B2C ERP systems in the cloud.
+It all started with a seed of drive called creativity, and my motivation to keep learning has kept me eager to keep innovating — today as an AI Engineer on human-in-the-loop platforms, where AI works alongside people to achieve a goal. With a forward-deployed mindset, I understand the business, translate each area's needs into technology and take it to production with context engineering, agents and RAG.`}
               </p>
 
               <div className="hero__tech">

@@ -71,10 +71,12 @@ const Nav = () => {
         {language === 'es' ? 'Proyectos' : 'Projects'}
       </a>
       <a
+        className="lang-btn"
         style={{ cursor: 'pointer' }}
         onClick={() => SetLaguange(language === 'es' ? 'en' : 'es')}
+        title={language === 'es' ? 'Switch to English' : 'Cambiar a Español'}
       >
-        {language === 'es' ? 'Cambiar idioma' : 'Change Language'}
+        {language === 'es' ? '🇺🇸 EN' : '🇪🇸 ES'}
       </a>
 
       <div className="theme-switcher">

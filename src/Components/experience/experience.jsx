@@ -15,57 +15,43 @@ const Experience = () => {
             </h2>
             <h5 className="text-light">{language === "es" ? "Sept.2025 - Actual" : "Sept.2025 - Present"}</h5>
           </div>
-          <h5 className="text-light">{language === "es" ? "Desarrollador IA" : "AI Developer"}</h5>
+          <h5 className="text-light">AI Engineer</h5>
           <div className="gridSeparated">
             <div>
               <h3 className="TextSubTititle">{language === "es" ? "Funciones" : `What I've done`}</h3>
               <p className="text-light">
-                Stack: Python, FastAPI, LangChain, LangGraph, n8n, Google Vertex AI · AWS Bedrock (Knowledge Bases, Nova Pro, Guardrails), Lambda, API Gateway, SQS, DynamoDB, S3, Aurora Serverless v2 · Azure Functions, Service Bus, Blob Storage, Graph API · LLMs: Claude, Gemini, GPT
+                Stack: React, TypeScript, Python, FastAPI, LangChain, LangGraph, Google Vertex AI · AWS Bedrock (Knowledge Bases, Nova Pro, Guardrails), Lambda, Step Functions, API Gateway, SQS, DynamoDB, S3, Aurora Serverless v2 · Azure Functions, Service Bus, Blob Storage, Graph API · LLMs: Claude, Gemini, GPT
               </p>
             </div>
-            <p id="exp-utp-mvps">
+            <p id="exp-utp-multi-agent">
               •{" "}
               {language === "es"
-                ? "Como parte del área/comunidad de IA de la UTP —referente para cualquier iniciativa de IA a nivel institucional— diseñé y desarrollé múltiples MVPs y PoCs para mejorar la experiencia de los estudiantes en cursos virtuales, sobre todo agentes de generación de contenido educativo (videos, PPTs, audio) construidos principalmente con Google Vertex AI."
-                : "As part of UTP's AI team — the go-to area for any institutional AI initiative — I designed and built multiple MVPs and PoCs to improve students' virtual-course experience, mainly content-generation agents for educational material (videos, slide decks, audio) built mostly on Google Vertex AI."}
+                ? "Primero diseñé y desarrollé un sistema multiagente modular (LangChain, LangGraph) que automatiza el diseño de cursos virtuales: agentes especializados de planificación, generación de contenido, control de calidad y verificación de veracidad y alineación curricular."
+                : "First designed and built a modular multi-agent system (LangChain, LangGraph) that automates virtual course design: specialized agents for planning, content generation, quality control, and fact-checking and curriculum alignment."}
             </p>
             <p>
               •{" "}
               {language === "es"
-                ? "Construí un sistema multiagente de generación de contenido pedagógico universitario con LangChain y Python usando distintos modelos LLM (GPT-4.1-mini + Gemini 2.5 Flash), automatizando la creación de esquemas de curso e IPES."
-                : "Built a multi-agent system for generating university pedagogical content with LangChain and Python using multiple LLMs (GPT-4.1-mini + Gemini 2.5 Flash), automating the creation of course outlines and IPES documents."}
+                ? "Luego, en equipo, construimos sobre ese sistema una plataforma web en producción: revisión humana con observaciones, aprobaciones y versionado, editores de documentos y presentaciones, roles y permisos por curso, colas de generación, reportes y avance en tiempo real. Trabajé en el backend en Python y el frontend en React con TypeScript, sobre AWS serverless y event-driven (Step Functions, Lambda, SQS, DynamoDB, WebSocket), desplegado con CDK."
+                : "Then, as a team, we built a web platform on top of that system, now in production: human review with comments, approvals and versioning, document and slide editors, per-course roles and permissions, generation queues, reports and real-time progress. I worked on the Python backend and the React + TypeScript frontend, on serverless, event-driven AWS (Step Functions, Lambda, SQS, DynamoDB, WebSocket), deployed with CDK."}
             </p>
             <p>
               •{" "}
               {language === "es"
-                ? "Además, exploré chatbots de atención estudiantil: prototipé un pipeline RAG serverless en AWS (Lambda, API Gateway, SQS, DynamoDB, S3, Bedrock Knowledge Bases + Aurora Serverless pgvector) con generación vía Bedrock Nova Pro y Guardrails para filtrado de contenido y detección de PII."
-                : "Also explored student-support chatbots: prototyped a serverless RAG pipeline on AWS (Lambda, API Gateway, SQS, DynamoDB, S3, Bedrock Knowledge Bases + Aurora Serverless pgvector) with generation via Bedrock Nova Pro and Guardrails for content filtering and PII detection."}
-            </p>
-            <p id="exp-utp-experto">
-              •{" "}
-              {language === "es"
-                ? "Diseñé e implementé la arquitectura de Experto Temático, una solución de IA pensada para escalar a nivel empresarial, hoy mostrada como producto propio del área de IA."
-                : "Designed the architecture behind Experto Temático, an AI solution built to scale at an enterprise level, now showcased as a flagship product of the AI area."}
-              {" "}<a href="#project-experto-tematico" className="exp__project-link">{language === "es" ? "Ver proyecto →" : "See project →"}</a>
-            </p>
-            <p id="exp-utp-mayihear">
-              •{" "}
-              {language === "es"
-                ? "Lideré Mayihear, una suite de productividad para transcripción de audio —agente de Microsoft Teams a nivel empresarial vía Graph API y Azure Functions, más una app de escritorio para uso individual— que resume reuniones, responde preguntas por chat y genera Actas de Reunión automáticamente. Hoy la usan colaboradores de la UTP en su día a día, y se convirtió en mi tesis (ya validada)."
-                : "Led Mayihear, an audio-transcription productivity suite — an enterprise Microsoft Teams agent via Graph API and Azure Functions, plus an individual desktop app — that summarizes meetings, answers questions via chat, and automatically generates meeting minutes ('Actas de Reunión'). UTP staff now use it daily, and it became my (already validated) thesis."}
-              {" "}<a href="#project-mayihear" className="exp__project-link">{language === "es" ? "Ver proyecto →" : "See project →"}</a>
+                ? "Desarrollé un MVP de chatbot de atención estudiantil con RAG serverless en AWS (Bedrock Knowledge Bases + Aurora pgvector, Lambda, SQS) y Guardrails para filtrado de contenido y detección de PII."
+                : "Built an MVP student-support chatbot with serverless RAG on AWS (Bedrock Knowledge Bases + Aurora pgvector, Lambda, SQS) and Guardrails for content filtering and PII detection."}
             </p>
             <p>
               •{" "}
               {language === "es"
-                ? "Diseñé flujos de automatización institucional con n8n, integrando LLMs (Claude, Gemini, GPT) para procesamiento de documentos y soporte operativo."
-                : "Designed institutional automation flows with n8n, integrating LLMs (Claude, Gemini, GPT) for document processing and operational support."}
+                ? "Desarrollé un prototipo MVP de asistente de reuniones con IA: agente de Microsoft Teams sobre Azure Functions y Graph API que transcribe, resume y genera actas automáticamente."
+                : "Built an MVP prototype of an AI meeting assistant: a Microsoft Teams agent on Azure Functions and Graph API that transcribes, summarizes and drafts meeting minutes automatically."}
             </p>
             <p>
               •{" "}
               {language === "es"
-                ? "Evalué y comparé modelos LLM (Claude, GPT, Gemini) en múltiples PoCs, seleccionando según costo, calidad y latencia para cada caso de uso."
-                : "Evaluated and compared LLM models (Claude, GPT, Gemini) across multiple PoCs, selecting based on cost, quality, and latency for each use case."}
+                ? "Actué como puente entre negocio y tecnología: levanté procesos con las áreas usuarias, los traduje en soluciones de IA, evalué LLMs (Claude, GPT, Gemini) por costo, calidad y latencia, y validé PoCs con usuarios y stakeholders."
+                : "Acted as a bridge between business and technology: mapped processes with user areas, translated them into AI solutions, evaluated LLMs (Claude, GPT, Gemini) on cost, quality and latency, and validated PoCs with users and stakeholders."}
             </p>
           </div>
         </div>
@@ -220,6 +206,12 @@ const Experience = () => {
               {language === "es"
                 ? "Me guié de Figma diseñado por otros especialistas para crear la interfaz de usuario."
                 : "Followed Figma designs created by other specialists to build the user interface."}
+            </p>
+            <p>
+              •{" "}
+              {language === "es"
+                ? "Presenté y demostré nuevas funcionalidades ante el equipo y clientes internos, recogiendo feedback para iterar sobre los MVPs y pilotos hasta llevarlos a producción."
+                : "Presented and demoed new features to the team and internal clients, gathering feedback to iterate on MVPs and pilots through to production."}
             </p>
           </div>
         </div>

@@ -48,6 +48,17 @@ nav a.active{
     color: var(--color-white);
 }
 
+nav a.lang-btn {
+    color: var(--color-primary);
+    border: 1.5px solid var(--color-primary);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+}
+nav a.lang-btn:hover {
+    background: var(--color-primary);
+    color: var(--color-bg);
+}
 .theme-switcher {
     display: none;
     align-items: center;

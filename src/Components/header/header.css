@@ -172,6 +172,19 @@ header{
     box-shadow: 0 0 0 1px var(--color-primary-variant);
 }
 
+.hero__cert-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
 .cv-btn {
     display: inline-flex;
     align-items: center;

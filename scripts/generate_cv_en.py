@@ -105,37 +105,25 @@ pdf.ln(8)
 # ---- Professional profile ----
 pdf.section_title('Professional Profile')
 pdf.plain(
-    'Committed to building innovative technology, with over 3 years of experience in the '
-    'analysis, design, development, testing, deployment and maintenance of APIs, web '
-    'applications, integrations, B2B/B2C ERP systems, cloud services and process '
-    'automation, always focused on digital transformation and customer satisfaction.'
+    "AI Engineer with experience in human-in-the-loop platforms, where AI works alongside people to achieve a goal, and over 3 years building cloud software. With a Forward-Deployed AI Engineer profile, I understand the business, translate each area's needs into technology and take it to production using context engineering, multi-agent systems and RAG (LangChain, LangGraph). Previous experience in APIs, web applications, integrations and B2B/B2C ERP systems."
 )
 
 # ---- Experience ----
 pdf.section_title('Experience')
 
-pdf.job_header('AI Developer', 'Sept.2025 - Present')
+pdf.job_header('AI Engineer', 'Sept.2025 - Present')
 pdf.company_line('UTP (Universidad Tecnologica del Peru)')
 pdf.stack_line(
-    'Stack: Python, FastAPI, LangChain, LangGraph, n8n . AWS: Bedrock (Knowledge Bases, Nova '
-    'Pro, Guardrails), Lambda, API Gateway, SQS, DynamoDB, S3, Aurora Serverless v2 . Azure: '
+    'Stack: React, TypeScript, Python, FastAPI, LangChain, LangGraph . AWS: Bedrock (Knowledge Bases, '
+    'Nova Pro, Guardrails), Lambda, Step Functions, API Gateway, SQS, DynamoDB, S3, Aurora Serverless v2 . Azure: '
     'Functions, Service Bus, Blob Storage, Graph API . LLMs: Claude, Gemini, GPT.'
 )
 for b in [
-    'Built an AI chatbot for student support with a serverless RAG pipeline on AWS (Lambda, '
-    'API Gateway, SQS, DynamoDB, S3, Bedrock Knowledge Bases + Aurora Serverless pgvector), '
-    'generating responses with Bedrock Nova Pro and using Guardrails for content filtering '
-    'and PII detection.',
-    'Built a multi-agent system for generating university pedagogical content with LangChain '
-    'and Python using multiple LLM models (GPT-4.1-mini + Gemini 2.5 Flash), automating the '
-    'creation of course outlines and IPES documents.',
-    'Developed a Microsoft Teams agent on Azure Functions, integrated with Graph API to '
-    'automatically process meeting transcripts, generate insights with LLMs and publish them '
-    'to Monday.com via Azure Service Bus.',
-    'Designed institutional automation flows with n8n, integrating LLMs (Claude, Gemini, GPT) '
-    'for document processing and operational support.',
-    'Evaluated and compared LLM models (Claude, GPT, Gemini) across multiple PoCs, selecting '
-    'based on cost, quality and latency per use case.',
+    'Designed and built a modular multi-agent system (LangChain, LangGraph) that automates virtual course design: specialized agents for planning, content generation, quality control, and fact-checking and curriculum alignment, with human review and versioning.',
+    'Built the platform end to end: Python (FastAPI) backend and React + TypeScript frontend on serverless, event-driven AWS (Step Functions, Lambda, SQS, DynamoDB, WebSocket), deployed with CDK.',
+    'Built an MVP student-support chatbot with serverless RAG on AWS (Bedrock Knowledge Bases + Aurora pgvector, Lambda, SQS) and Guardrails for content filtering and PII detection.',
+    'Built an MVP prototype of an AI meeting assistant: a Microsoft Teams agent on Azure Functions and Graph API that transcribes, summarizes and drafts meeting minutes automatically.',
+    'Acted as a bridge between business and technology: mapped processes with user areas, translated them into AI solutions, evaluated LLMs (Claude, GPT, Gemini) on cost, quality and latency, and validated PoCs with users and stakeholders.',
 ]:
     pdf.bullet(b)
 pdf.ln(2)
@@ -183,12 +171,15 @@ pdf.ln(2)
 
 pdf.job_header('FullStack Developer', 'May.2023 - Mar.2025')
 pdf.company_line('Radar365  -  Client: PG Procter')
-pdf.stack_line('Stack: React, AWS, API Gateway, DynamoDB, S3, Cognito, Lambdas, TypeScript, NodeJS.')
+pdf.stack_line('Stack: React, AWS, API Gateway, DynamoDB, S3, Cognito, Lambdas, Java 18, Spring Boot, TypeScript, NodeJS.')
 pdf.subheading('Backend')
 for b in [
-    'Implemented and maintained serverless APIs in Node.js using AWS Lambda and API Gateway to '
-    'integrate mobile applications, web platforms and other cloud services, handling more than '
-    '200 daily requests.',
+    "Designed and developed the platform's core modules in Java 18 with Spring Boot, applying "
+    'Clean Architecture (hexagonal) and the CQRS pattern in the highest-read modules (e.g. '
+    'Analytics/reporting) to separate command and query models.',
+    'Implemented serverless APIs in Node.js using AWS Lambda and API Gateway for the '
+    'promotions/benefits engine and 2-3 specific endpoints that needed to scale independently, '
+    'handling more than 200 daily requests.',
     'Used DynamoDB to reduce costs and achieve better adaptability to AWS services, easily '
     'connecting Websockets for the use cases that required it.',
     'Implemented AWS services using SAM and CloudFormation to speed up service creation in dev, QA and prod.',
@@ -227,7 +218,7 @@ for b in [
 pdf.section_title('Tech Knowledge')
 tech = [
     ('Programming languages: ', 'JavaScript, Python, TypeScript, Java, and C#.'),
-    ('Frameworks and libraries: ', 'NodeJS, React, NestJS, Next.js, Spring, React Native, Expo, .NET, FastAPI, Electron, LangChain, LangGraph, n8n.'),
+    ('Frameworks and libraries: ', 'NodeJS, React, NestJS, Next.js, Spring Boot, React Native, Expo, .NET, FastAPI, Electron, LangChain, LangGraph, n8n.'),
     ('Databases: ', 'SQL Server, MongoDB, PostgreSQL, Redis, Clickhouse, DynamoDB.'),
     ('Data analysis tools: ', 'SQL Server Analysis, SQL Server Integration Services, Grafana, MicroStrategy.'),
     ('Web analytics: ', 'Google Data Studio, Power BI.'),
